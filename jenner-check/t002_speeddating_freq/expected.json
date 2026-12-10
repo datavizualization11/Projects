@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-10T06:40:36.458573+00:00",
+  "_captured_run_id": "r_b60c7730f77e4a8eb649aac0bd6fe445",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SPEEDDATING has 90 observations and 13 variables.",
+    "NOTE: The data set RHR.DATING has 90 observations and 19 variables.",
+    "NOTE: The data set WORK.ASCEND_DATING has 90 observations and 19 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

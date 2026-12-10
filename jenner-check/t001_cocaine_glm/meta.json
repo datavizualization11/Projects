@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cocaine_glm",
+  "source_file": "Cocaine Study/Cocaine Study.sas",
+  "source_blob_sha": "5fd23f3c346ba9994dc8d69499e4aba0f385ae8a",
+  "source_commit": "04190bf5b3336000bb51ea99bb1c6ea99b294b8b",
+  "notes": "Fragment of the original script, analysis steps unchanged; input data is a mock dataset in autoexec.sas (original data not in repo)."
+}

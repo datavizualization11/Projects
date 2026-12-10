@@ -1,0 +1,99 @@
+options obs=100; /* cap input rows for the captured run */
+
+/* mock rows standing in for the speeddating dataset, which is not in the repo */
+data speeddating;
+length RaceM RaceF $ 10;
+input AgeM AgeF AmbitiousM AmbitiousF AttractiveM AttractiveF IntelligentM FunF SharedInterestsF DecisionM DecisionF RaceM $ RaceF $;
+datalines;
+34 34 8 9 10 4 3 9 8 0 0 Latino Asian
+24 22 9 1 10 7 8 10 3 0 0 Caucasian Caucasian
+26 27 10 1 8 6 8 10 4 0 1 Latino Caucasian
+22 34 5 7 9 2 5 6 4 1 0 Caucasian Caucasian
+32 23 5 7 2 1 1 4 4 0 1 Latino Latino
+33 22 10 4 5 6 2 5 6 0 1 Caucasian Black
+27 23 1 1 8 8 3 9 4 1 0 Black Latino
+32 23 7 7 4 1 5 10 5 0 0 Black Latino
+38 23 1 3 4 8 5 1 10 1 1 Latino Caucasian
+22 22 4 10 4 1 10 6 6 1 0 Latino Black
+32 25 3 5 4 10 4 4 3 0 1 Latino Caucasian
+33 21 2 2 1 9 5 4 7 1 1 Latino Asian
+36 25 2 3 4 8 9 10 10 0 1 Black Black
+20 22 5 7 8 4 1 1 3 1 1 Black Caucasian
+31 24 8 6 9 10 3 10 1 0 1 Asian Asian
+21 20 10 2 8 2 5 6 3 0 0 Latino Asian
+21 24 6 6 2 8 2 7 1 1 0 Latino Latino
+38 20 10 2 2 2 2 5 7 1 1 Latino Latino
+34 22 9 9 1 5 10 2 8 0 0 Caucasian Latino
+35 28 1 6 5 3 10 4 9 0 1 Latino Latino
+27 30 7 5 4 7 4 4 7 0 1 Black Black
+24 35 6 1 2 5 3 2 8 1 1 Black Latino
+32 36 8 6 10 8 6 2 1 1 0 Asian Asian
+29 20 3 7 8 4 1 5 4 0 0 Caucasian Latino
+23 31 2 4 4 8 5 3 1 1 0 Black Black
+28 31 9 9 9 10 3 7 4 0 1 Latino Black
+34 34 4 1 7 9 10 9 6 1 1 Black Caucasian
+23 26 4 7 2 5 9 6 5 0 1 Caucasian Caucasian
+34 30 9 7 5 8 1 4 2 1 0 Black Asian
+24 35 3 9 9 8 8 10 2 0 1 Asian Black
+36 36 9 5 5 7 10 4 5 0 1 Latino Black
+33 23 9 1 10 7 1 9 1 1 0 Latino Caucasian
+25 22 9 8 7 7 5 4 8 1 0 Asian Latino
+35 36 6 2 4 7 10 1 5 0 0 Caucasian Black
+24 27 1 5 6 6 4 10 8 0 1 Caucasian Asian
+26 36 7 1 7 7 9 10 3 0 0 Black Black
+27 31 3 6 10 6 4 4 4 0 0 Black Black
+22 28 7 2 7 7 9 3 4 1 0 Caucasian Black
+38 31 6 2 9 6 9 4 2 1 0 Caucasian Caucasian
+37 36 10 8 3 4 3 2 4 0 0 Asian Caucasian
+38 21 3 8 2 2 6 7 8 1 1 Latino Black
+31 20 1 4 3 7 8 6 6 1 0 Black Caucasian
+36 20 6 2 7 10 10 4 9 1 1 Asian Caucasian
+25 32 3 6 9 6 7 3 7 0 0 Caucasian Asian
+29 35 2 1 6 10 1 4 5 1 1 Black Latino
+38 25 9 2 7 9 8 4 2 1 0 Caucasian Caucasian
+27 28 8 7 9 1 4 7 1 0 1 Asian Asian
+30 36 7 9 10 2 8 2 9 0 1 Black Latino
+35 25 8 9 10 10 1 7 8 1 1 Latino Asian
+31 36 5 8 5 9 5 5 1 0 0 Caucasian Black
+33 32 1 6 7 1 10 6 2 0 1 Latino Asian
+27 21 9 2 8 3 4 10 2 0 1 Latino Caucasian
+26 21 6 9 3 2 6 8 3 1 1 Asian Latino
+31 36 3 5 3 4 8 2 9 1 1 Asian Asian
+38 26 5 4 4 4 9 4 1 0 0 Asian Asian
+33 20 10 1 2 4 9 5 2 0 0 Black Asian
+35 35 6 4 6 6 8 3 2 0 1 Black Latino
+33 28 7 3 6 3 10 6 5 0 1 Asian Caucasian
+34 30 2 9 2 7 10 10 8 1 1 Caucasian Caucasian
+29 26 10 2 5 8 6 5 3 0 1 Asian Asian
+23 30 8 10 10 5 8 9 5 1 1 Black Latino
+36 27 2 6 6 1 6 7 10 1 0 Asian Latino
+37 24 10 10 3 3 2 8 5 0 0 Caucasian Black
+38 29 1 7 2 10 9 5 9 0 1 Caucasian Asian
+23 30 2 1 3 2 7 4 4 1 1 Latino Latino
+31 30 6 3 8 8 9 2 10 0 1 Asian Caucasian
+32 22 8 9 1 9 6 1 2 1 1 Black Black
+25 32 3 6 4 7 7 9 5 1 0 Latino Asian
+23 29 3 3 1 8 1 10 8 0 1 Caucasian Black
+25 31 4 10 4 10 8 10 9 0 1 Black Asian
+32 25 5 9 9 8 5 8 7 1 0 Latino Black
+32 21 4 3 7 9 9 5 1 0 0 Latino Asian
+34 27 7 10 3 7 3 6 3 1 0 Asian Caucasian
+24 25 1 4 3 3 2 6 5 0 1 Latino Caucasian
+38 36 5 1 4 7 4 2 8 0 0 Latino Latino
+25 29 6 5 7 2 9 5 8 0 1 Caucasian Black
+23 32 8 2 8 1 7 8 4 1 0 Latino Caucasian
+26 24 5 7 9 5 6 7 9 0 1 Black Black
+32 23 6 5 5 10 8 6 8 1 0 Caucasian Black
+23 24 3 3 4 7 1 8 10 0 0 Black Caucasian
+25 23 7 7 2 6 7 9 3 0 0 Latino Latino
+30 33 10 1 7 10 6 4 10 0 1 Asian Black
+30 29 8 2 9 7 4 9 6 1 0 Black Asian
+37 29 9 4 6 10 9 9 3 0 0 Caucasian Black
+22 24 4 8 10 7 6 6 2 1 1 Latino Caucasian
+34 24 4 10 9 9 9 2 9 1 0 Asian Black
+23 20 5 6 4 10 6 3 3 0 1 Caucasian Latino
+25 24 5 7 10 10 1 3 4 1 1 Caucasian Black
+36 32 2 10 7 3 6 9 3 1 0 Asian Caucasian
+21 24 7 8 10 2 8 6 7 1 1 Latino Latino
+;
+run;

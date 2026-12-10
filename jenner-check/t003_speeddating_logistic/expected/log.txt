@@ -1,0 +1,74 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA QUES_8_1;
+4          INPUT AgeGroupM $ DecisionM COUNT;
+5          DATALINES;
+12         ;
+13         run;
+
+NOTE: The data set WORK.QUES_8_1 has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         PROC LOGISTIC DATA = QUES_8_1;
+16         class AgeGroupM (ref='Younger' )/ PARAM=REFERENCE;
+17         FREQ COUNT;
+18         MODEL DecisionM (event = '1')= AgeGroupM ;
+19         OUTPUT OUT=PREDICTED PRED=PROBABILTY;
+20         RUN;
+NOTE: The data set WORK.PREDICTED has 6 observations and 5 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         proc print data=PREDICTED;
+23         run;
+
+NOTE: There were 6 observations read from the data set WORK.PREDICTED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         DATA QUES_9_1;
+26         INPUT AgeGroupF $ DecisionF COUNT;
+27         DATALINES;
+34         ;
+35         run;
+
+NOTE: The data set WORK.QUES_9_1 has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         PROC LOGISTIC DATA = QUES_9_1;
+38         class AgeGroupF (ref='Younger' )/ PARAM=REFERENCE;
+39         FREQ COUNT;
+40         MODEL DecisionF (event = '1')= AgeGroupF ;
+41         OUTPUT OUT=PREDICTED_9 PRED=PROBABILTY;
+42         RUN;
+NOTE: The data set WORK.PREDICTED_9 has 6 observations and 5 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         proc print data=PREDICTED_9;
+45         run;
+
+NOTE: There were 6 observations read from the data set WORK.PREDICTED_9.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

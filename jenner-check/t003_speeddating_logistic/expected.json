@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-10T06:40:37.238755+00:00",
+  "_captured_run_id": "r_69b488de22774b9f9ebd6cb202dbb53e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.QUES_8_1 has 6 observations and 3 variables.",
+    "NOTE: The data set WORK.PREDICTED has 6 observations and 5 variables.",
+    "NOTE: The data set WORK.QUES_9_1 has 6 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

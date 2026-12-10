@@ -1,0 +1,86 @@
+                                                   The Jenner System             06:39 Thursday, December 10, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               race    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                  1          17       28.33            17        28.33
+                                  2          24       40.00            41        68.33
+                                  3          19       31.67            60       100.00
+                                                   The Jenner System             06:39 Thursday, December 10, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               month    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   3          30       50.00            30        50.00
+                                   6          30       50.00            60       100.00
+                                                   The Jenner System             06:39 Thursday, December 10, 2026     3
+
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              tx_cond          3  1 2 3   
+                                              gender           2  1 2     
+                                              race             3  1 2 3   
+                                              job              4  1 2 3 4 
+                                              mar_stat         3  1 2 3   
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                   The GLM Procedure
+                                              Dependent Variable: med_sub                      
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   2    7.4846667    3.7423333      0.54    0.5867
+                        Error                  27  185.7650000    6.8801852                    
+                        Corrected Total        29  193.2496667                                 
+
+                                      R-Square  Coeff Var  Root MSE  med_sub Mean
+                                      --------  ---------  --------  ------------
+                                      0.038731   39.52301  2.623011      6.636667
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            tx_cond          2   7.48466667   3.74233333      0.54    0.5867
+
+                                                   The Jenner System             06:39 Thursday, December 10, 2026     4
+
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              tx_cond          3  1 2 3   
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                   The GLM Procedure
+                                              Dependent Variable: med_sub                      
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   5   26.3282279    5.2656456      0.76    0.5893
+                        Error                  24  166.9214388    6.9550599                    
+                        Corrected Total        29  193.2496667                                 
+
+                                      R-Square  Coeff Var  Root MSE  med_sub Mean
+                                      --------  ---------  --------  ------------
+                                      0.136239   39.73749  2.637245      6.636667
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            tx_cond          2  10.28155619   5.14077810      0.74    0.4881
+                            age              1   6.38577894   6.38577894      0.92    0.3475
+                            daysused         1  13.56305650  13.56305650      1.95    0.1754
+                            educate          1   0.45968241   0.45968241      0.07    0.7993
+

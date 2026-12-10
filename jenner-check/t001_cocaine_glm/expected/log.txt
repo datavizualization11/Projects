@@ -1,0 +1,82 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock rows standing in for sasd.finalcoke, which is not in the repo */
+4          data finalcoke;
+5          input tx_cond gender race job mar_stat age daysused educate med_sub month;
+6          datalines;
+67         ;
+68         run;
+
+NOTE: The data set WORK.FINALCOKE has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc freq data=finalcoke;
+71         tables race;
+72         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         proc freq data=finalcoke;
+75         tables month;
+76         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78
+79         DATA finalcoke_m3;
+80           SET finalcoke;
+81           IF (month = 3);
+82         RUN;
+
+NOTE: There were 60 observations read from the data set WORK.FINALCOKE.
+NOTE: The data set WORK.FINALCOKE_M3 has 30 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84
+85         DATA finalcoke_m6;
+86           SET finalcoke;
+87           IF (month = 6);
+88         RUN;
+
+NOTE: There were 60 observations read from the data set WORK.FINALCOKE.
+NOTE: The data set WORK.FINALCOKE_M6 has 30 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         proc glm data = finalcoke_m6;
+91          class tx_cond gender race job mar_stat;
+92          model med_sub = tx_cond  /ss3;
+93         run;
+94
+95         proc glm data = finalcoke_m6;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96          class tx_cond;
+97          model med_sub = tx_cond age DAYSUSED educate /ss3;
+98         run;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
