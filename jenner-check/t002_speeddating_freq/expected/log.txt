@@ -1,0 +1,354 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock rows standing in for the speeddating dataset, which is not in the repo */
+4          data speeddating;
+5          length RaceM RaceF $ 10;
+6          input AgeM AgeF AmbitiousM AmbitiousF AttractiveM AttractiveF IntelligentM FunF SharedInterestsF DecisionM DecisionF RaceM $ RaceF $;
+7          datalines;
+98         ;
+99         run;
+
+NOTE: The data set WORK.SPEEDDATING has 90 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        libname rhr ".";
+NOTE: Library RHR assigned path=..
+102
+103        proc contents data= speeddating;
+104        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        data rhr.dating;
+107        set speeddating;
+108
+109        *1a;
+110        if AgeM LE 23 THEN AgeGroupM="Younger";
+111        else if AgeM ge 24 and AgeM le 29 then AgeGroupM="Average";
+112        else if AgeM ge 30 then AgeGroupM="Older";
+113        if AgeM=. then AgeGroupM=" ";
+114
+115        IF AgeF LE 23 THEN AgeGroupF="Younger";
+116        else if AgeF ge 24 and AgeF le 29 then AgeGroupF="Average";
+117        else if AgeF ge 30 then AgeGroupF="Older";
+118        if AgeF=. then AgeGroupF=" ";
+119
+120        *1b - Ambitious varibles;
+121        IF AmbitiousM=1 or AmbitiousM=2 THEN Ambitious5M=1;
+122        ELSE IF AmbitiousM=3 or AmbitiousM=4 THEN Ambitious5M=2;
+123        ELSE IF AmbitiousM=5 or AmbitiousM=6 THEN Ambitious5M=3;
+124        ELSE IF AmbitiousM=7 or AmbitiousM=8 THEN Ambitious5M=4;
+125        ELSE IF AmbitiousM=9 or AmbitiousM=10 THEN Ambitious5M=5;
+126        IF AmbitiousM=. THEN Ambitious5M=.;
+127
+128        IF AmbitiousF=1 OR AmbitiousF=2 THEN Ambitious5F=1;
+129        ELSE IF AmbitiousF=3 OR AmbitiousF=4 THEN Ambitious5F=2;
+130        ELSE IF AmbitiousF=5 OR AmbitiousF=6 THEN Ambitious5F=3;
+131        ELSE IF AmbitiousF=7 OR AmbitiousF=8 THEN Ambitious5F=4;
+132        ELSE IF AmbitiousF=9 OR AmbitiousF=10 THEN Ambitious5F=5;
+133        IF AmbitiousF=. THEN Ambitious5F=.;
+134
+135        *1b - Attractive varibles;
+136        IF AttractiveM=1 or AttractiveM=2 THEN Attractive5M=1;
+137        ELSE IF AttractiveM=3 or AttractiveM=4 THEN Attractive5M=2;
+138        ELSE IF AttractiveM=5 or AttractiveM=6 THEN Attractive5M=3;
+139        ELSE IF AttractiveM=7 or AttractiveM=8 THEN Attractive5M=4;
+140        ELSE IF AttractiveM=9 or AttractiveM=10 THEN Attractive5M=5;
+141        IF AttractiveM=. THEN Attractive5M=.;
+142
+143        IF AttractiveF=1 OR AttractiveF=2 THEN Attractive5F=1;
+144        ELSE IF AttractiveF=3 OR AttractiveF=4 THEN Attractive5F=2;
+145        ELSE IF AttractiveF=5 OR AttractiveF=6 THEN Attractive5F=3;
+146        ELSE IF AttractiveF=7 OR AttractiveF=8 THEN Attractive5F=4;
+147        ELSE IF AttractiveF=9 OR AttractiveF=10 THEN Attractive5F=5;
+148        IF AttractiveF=. THEN Attractive5F=.;
+149
+150        run;
+
+NOTE: There were 90 observations read from the data set WORK.SPEEDDATING.
+NOTE: The data set RHR.DATING has 90 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+151
+152        proc sort data = rhr.dating out = ascend_dating;
+153        by ageM ageF ;
+154        RUN;
+NOTE: There were 90 observations read from the data set RHR.DATING.
+NOTE: The data set WORK.ASCEND_DATING has 90 observations and 19 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+155
+156        Proc freq data = ascend_dating ORDER = DATA;
+157        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159        proc contents data = rhr.dating;
+160        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+161        *2;
+162        Proc freq data = rhr.dating;
+163        tables DecisionM*DecisionF / nocol nopercent norow expected chisq measures;
+164        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+165
+166        *question 3&4;
+167        data ques_3M;
+168        set rhr.dating (KEEP=DecisionM AgeGroupM AgeM);
+169        rename AgeGroupM = AgeGroup ;
+170        rename AgeM = Age ;
+171        Sex = "Male  ";
+172        if DecisionM = 1 THEN Decision = "yes";
+173        else Decision = "no";
+174        run;
+
+NOTE: There were 90 observations read from the data set RHR.DATING.
+NOTE: The data set WORK.QUES_3M has 90 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+175
+176        data ques_3F;
+177        set rhr.dating (KEEP=DecisionF AgeGroupF AgeF);
+178        rename AgeGroupF = AgeGroup ;
+179        rename AgeF = Age ;
+180        Sex = "Female";
+181        if DecisionF = 1 THEN Decision = "yes";
+182        else Decision = "no";
+183        run;
+
+NOTE: There were 90 observations read from the data set RHR.DATING.
+NOTE: The data set WORK.QUES_3F has 90 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+184
+185        data quest_3_merge;
+186        set ques_3M (drop = DecisionM) ques_3F (drop = DecisionF);
+187        run;
+
+NOTE: There were 90 observations read from the data set WORK.QUES_3M.
+NOTE: There were 90 observations read from the data set WORK.QUES_3F.
+NOTE: The data set WORK.QUEST_3_MERGE has 180 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+188
+189        proc sort data = quest_3_merge;
+190        by Age ;
+191        run;
+NOTE: There were 100 observations read from the data set WORK.QUEST_3_MERGE.
+NOTE: The data set WORK.QUEST_3_MERGE has 100 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+192
+193        proc freq data=quest_3_merge order=data;
+194         tables AgeGroup*Sex*Decision / chisq expected cmh measures;
+195        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+196
+197
+198        *5;
+199        data ques_5M;
+200        set rhr.dating (KEEP=RaceM AgeGroupM AgeM);
+201        rename AgeGroupM = AgeGroup ;
+202        rename RaceM = Race ;
+203        rename AgeM = Age ;
+204        Sex = "Male  ";
+205        run;
+
+NOTE: There were 90 observations read from the data set RHR.DATING.
+NOTE: The data set WORK.QUES_5M has 90 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+206
+207        data ques_5F;
+208        set rhr.dating (KEEP=RaceF AgeGroupF AgeF);
+209        rename AgeGroupF = AgeGroup ;
+210        rename RaceF = Race ;
+211        rename AgeF = Age ;
+212        Sex = "Female";
+213        run;
+
+NOTE: There were 90 observations read from the data set RHR.DATING.
+NOTE: The data set WORK.QUES_5F has 90 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+214
+215        data quest_5_merge;
+216        set ques_5M ques_5F;
+217        run;
+
+NOTE: There were 90 observations read from the data set WORK.QUES_5M.
+NOTE: There were 90 observations read from the data set WORK.QUES_5F.
+NOTE: The data set WORK.QUEST_5_MERGE has 180 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+218
+219        proc sort data = quest_5_merge;
+220        by Age ;
+221        run;
+NOTE: There were 100 observations read from the data set WORK.QUEST_5_MERGE.
+NOTE: The data set WORK.QUEST_5_MERGE has 100 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+222
+223        proc freq data=quest_5_merge order=data;
+224         tables Sex*AgeGroup*Race  / scores = modridit chisq expected cmh;
+225        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+226
+227        *q6  ;
+228        data ques_6M;
+229        set rhr.dating (KEEP=AgeGroupM Attractive5M AgeM);
+230        rename AgeGroupM = AgeGroup ;
+231        rename Attractive5M = Attractive5;
+232        rename AgeM = Age;
+233        Sex = "Male  ";
+234        run;
+
+NOTE: There were 90 observations read from the data set RHR.DATING.
+NOTE: The data set WORK.QUES_6M has 90 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+235
+236        data ques_6F;
+237        set rhr.dating (KEEP=AgeGroupF Attractive5F AgeF);
+238        rename AgeGroupF = AgeGroup ;
+239        rename Attractive5F = Attractive5;
+240        rename AgeF = Age;
+241        Sex = "Female";
+242        run;
+
+NOTE: There were 90 observations read from the data set RHR.DATING.
+NOTE: The data set WORK.QUES_6F has 90 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+243
+244        data quest_6_merge;
+245        set ques_6M ques_6F;
+246        run;
+
+NOTE: There were 90 observations read from the data set WORK.QUES_6M.
+NOTE: There were 90 observations read from the data set WORK.QUES_6F.
+NOTE: The data set WORK.QUEST_6_MERGE has 180 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+247
+248        proc sort data = quest_5_merge out= quest_5_merge;
+249        by Age ;
+250        run;
+NOTE: There were 100 observations read from the data set WORK.QUEST_5_MERGE.
+NOTE: The data set WORK.QUEST_5_MERGE has 100 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+251
+252        proc freq data=quest_6_merge order=data;
+253         tables Sex*AgeGroup*Attractive5  / scores = modridit chisq expected cmh nocol nopercent;
+254        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+255
+256
+257        *7;
+258        data ques_7;
+259        set ascend_dating;
+260        if DecisionM = 1 and DecisionF= 1 then match="Yes";
+261        else match = 'No';
+262
+263        if RaceM= 'Caucasian' and RaceF='Caucasian' then same_race= 'Yes';
+264        else if RaceM='Black' and RaceF='Black' then same_race="Yes";
+265        else if RaceM='Asian' and RaceF='Asian' then same_race="Yes" ;
+266        else if RaceM='Latino'and RaceF='Latino' then same_race="Yes";
+267        else same_race="No";
+268        run;
+
+NOTE: There were 90 observations read from the data set WORK.ASCEND_DATING.
+NOTE: The data set WORK.QUES_7 has 90 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+269
+270        proc freq data=ques_7 order=data;
+271        Tables match*same_race / nopercent nocol norow chisq expected;
+272        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+273
+274
+275
+276

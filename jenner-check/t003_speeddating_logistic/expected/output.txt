@@ -1,0 +1,190 @@
+                                                   The Jenner System             06:40 Thursday, December 10, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.QUES_8_1   
+                                      Response Variable          DecisionM       
+                                      Number of Response Levels  2               
+                                      Frequency Variable         COUNT           
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read         6
+                                         Number of Observations Used         6
+                                         Sum of Frequencies Read           268
+                                         Sum of Frequencies Used           268
+
+                                                   Response Profile             
+                                         Probability modeled is DecisionM='1'   
+
+                                       Ordered Value  DecisionM  Total Frequency
+                                       -------------  ---------  ---------------
+                                                   1  0                      127
+                                                   2  1                      141
+
+                                                Class Level Information        
+
+                                                              Design Variables
+                                        Class      Value                       
+                                        ---------  --------  --------  --------
+                                        AgeGroupM  Average          1         0
+                                                   Older            0         1
+                                                   Younger          0         0
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               372.795                   368.662
+                                  SC                376.386                   379.435
+                                  -2 Log L          370.795                   362.662
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      8.1331         2      0.0171
+                                   Score                 8.0360         2      0.0180
+                                   Wald                  7.8135         2      0.0201
+
+                                               Type 3 Analysis of Effects           
+
+                                    Effect           DF  Wald Chi-Square  Pr > ChiSq
+                                    ---------  --------  ---------------  ----------
+                                    AgeGroupM         2           7.8135      0.0201
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  ---------  --------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1    0.6390          0.2836           5.0785      0.0242
+                  AgeGroupM  Average          1   -0.5298          0.3236           2.6805      0.1016
+                  AgeGroupM  Older            1   -1.1498          0.4115           7.8095      0.0052
+
+                                                  Odds Ratio Estimates                          
+
+                                                                      95% Wald Confidence Limits
+                        Effect                        Point Estimate                            
+                        ----------------------------  --------------  ------------  ------------
+                        AgeGroupM Average vs Younger           0.589         0.312         1.110
+                        AgeGroupM Older vs Younger             0.317         0.141         0.709
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      36.3  Somers' D     0.173
+                             Percent Discordant      19.0  Gamma         0.313
+                             Percent Tied            44.7  Tau-a         0.087
+                             Pairs                  17907  c             0.587
+
+                                                   The Jenner System             06:40 Thursday, December 10, 2026     2
+
+                                     Age        Decision
+                              Obs    GroupM         M       COUNT    _LEVEL_    PROBABILTY
+
+                               1     Average        0         78        1         0.52727
+                               2     Average        1         87        1         0.52727
+                               3     Older          0         30        1         0.37500
+                               4     Older          1         18        1         0.37500
+                               5     Younger        0         19        1         0.65453
+                               6     Younger        1         36        1         0.65453
+
+                                                   The Jenner System             06:40 Thursday, December 10, 2026     3
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.QUES_9_1   
+                                      Response Variable          DecisionF       
+                                      Number of Response Levels  2               
+                                      Frequency Variable         COUNT           
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read         6
+                                         Number of Observations Used         6
+                                         Sum of Frequencies Read           271
+                                         Sum of Frequencies Used           271
+
+                                                   Response Profile             
+                                         Probability modeled is DecisionF='1'   
+
+                                       Ordered Value  DecisionF  Total Frequency
+                                       -------------  ---------  ---------------
+                                                   1  0                      145
+                                                   2  1                      126
+
+                                                Class Level Information        
+
+                                                              Design Variables
+                                        Class      Value                       
+                                        ---------  --------  --------  --------
+                                        AgeGroupF  Average          1         0
+                                                   Older            0         1
+                                                   Younger          0         0
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               376.353                   372.109
+                                  SC                379.955                   382.916
+                                  -2 Log L          374.353                   366.109
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      8.2434         2      0.0162
+                                   Score                 8.1767         2      0.0168
+                                   Wald                  7.7826         2      0.0204
+
+                                               Type 3 Analysis of Effects           
+
+                                    Effect           DF  Wald Chi-Square  Pr > ChiSq
+                                    ---------  --------  ---------------  ----------
+                                    AgeGroupF         2           7.7826      0.0204
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  ---------  --------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1   -0.2478          0.2359           1.1039      0.2934
+                  AgeGroupF  Average          1   -0.0623          0.2862           0.0474      0.8276
+                  AgeGroupF  Older            1    0.9409          0.4035           5.4386      0.0197
+
+                                                  Odds Ratio Estimates                          
+
+                                                                      95% Wald Confidence Limits
+                        Effect                        Point Estimate                            
+                        ----------------------------  --------------  ------------  ------------
+                        AgeGroupF Average vs Younger           0.940         0.536         1.646
+                        AgeGroupF Older vs Younger             2.562         1.162         5.650
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      35.8  Somers' D     0.135
+                             Percent Discordant      22.3  Gamma         0.232
+                             Percent Tied            41.8  Tau-a         0.068
+                             Pairs                  18270  c             0.568
+
+                                                   The Jenner System             06:40 Thursday, December 10, 2026     4
+
+                                     Age        Decision
+                              Obs    GroupF         F       COUNT    _LEVEL_    PROBABILTY
+
+                               1     Average        0         90        1         0.42308
+                               2     Average        1         66        1         0.42308
+                               3     Older          0         14        1         0.66665
+                               4     Older          1         28        1         0.66665
+                               5     Younger        0         41        1         0.43836
+                               6     Younger        1         32        1         0.43836
+

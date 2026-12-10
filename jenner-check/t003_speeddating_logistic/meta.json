@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_speeddating_logistic",
+  "source_file": "Speed Dating/Online Dating Project.sas",
+  "source_blob_sha": "0359535262243f99db12d5c15dd5d373ffc213ea",
+  "source_commit": "04190bf5b3336000bb51ea99bb1c6ea99b294b8b",
+  "notes": "Fragment of the original script, analysis steps unchanged; input data is a mock dataset in autoexec.sas (original data not in repo)."
+}
